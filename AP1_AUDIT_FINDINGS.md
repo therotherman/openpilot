@@ -260,3 +260,11 @@ Video is supporting evidence; the comma route/logs are the proof. For any in-car
 
 Uninstall → Custom Software → `xnor-tech/xnor` (known community AP1). Settings/calibration redo each time.
 
+---
+
+## Gemini audit and Robot verification (2026-12-16)
+
+- `AP1_GEMINI_AUDIT.md` — Gemini's findings (recovered, not byte-verified).
+- `AP1_GEMINI_AUDIT_VERIFICATION.md` — Robot's claim-by-claim verification/rebuttal.
+
+Claude / independent verifier: verify BOTH against exact openpilot `6ccc6aba431291c8fdf0b4fdb8a6206f34cc6d56` and opendbc `164418b54e244fea50ef9773f31c5dd5cd65b951`. Do not trust either. No code merged without independent verification.
