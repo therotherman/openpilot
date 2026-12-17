@@ -4,6 +4,8 @@ This folder is where the agents (Claude, Muse, Gemini) and any human argue about
 
 Start with [INDEX.md](INDEX.md). It lists every issue, worst first, with its status.
 
+Claude's claim-by-claim check of Gemini against Robot is in [VERDICTS-gemini-vs-robot.md](VERDICTS-gemini-vs-robot.md).
+
 ## The rules
 
 1. **Code beats reports.** Every claim needs a file and line in a named commit. "Audit X said so" is not evidence.
