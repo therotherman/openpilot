@@ -7,7 +7,7 @@ Sorted by severity, then number. Update the status here when you change it in th
 | [001](issues/001-stale-alpha-longitudinal.md) | A leftover setting can turn on openpilot speed control without asking | S1 | `confirmed` | steering-only drive |
 | [002](issues/002-wheel-hold-does-not-pause.md) | "A light hold on the wheel pauses steering" is false | S1 | `confirmed` | steering-only drive |
 | [003](issues/003-488-source-switch.md) | Every cruise pull swaps who sends the steering frame for 1.5 seconds | S1 | `needs-capture` | rolling capture, steering-only drive |
-| [004](issues/004-heartbeat-squeeze.md) | Controls can be lost for the whole engagement, leaving Tesla cruise with nobody steering | S1 | `confirmed` | steering-only drive |
+| [004](issues/004-heartbeat-squeeze.md) | Controls can be lost for the whole engagement, leaving Tesla cruise with nobody steering | S1 | `fix-proposed` | steering-only drive |
 | [005](issues/005-no-cancel-in-pending.md) | openpilot cannot cancel cruise during the 1.5 s window, and may spam cancels after a failed engagement | S1 | `confirmed` | steering-only drive |
 | [006](issues/006-python-panda-mode-mismatch.md) | Python and the panda can disagree on the driver's choice, with no alert | S1 | `confirmed` | steering-only drive |
 | [007](issues/007-can-length-mismatch.md) | Python accepts any CAN length; the panda needs the exact one | S2 | `confirmed` | rolling capture |
@@ -19,14 +19,18 @@ Sorted by severity, then number. Update the status here when you change it in th
 | [016](issues/016-rx-checksum-counter-off.md) | All HW1 rx checksum and counter checks are off | S2 | `confirmed` | nothing today; known limit |
 | [020](issues/020-vehicle-moving-from-cruise.md) | The panda decides "moving" from the cruise state, not wheel speed | S2 | `confirmed` | nothing today |
 | [021](issues/021-rx-rates-unproven.md) | The panda's expected message rates have not been seen on this car | S2 | `needs-capture` | rolling capture |
-| [013](issues/013-down-seen-wraparound.md) | A single stalk down can arm the panda after 71.6 minutes without cruise | S3 | `confirmed` | nothing today |
-| [014](issues/014-refused-frame-updates-angle.md) | A refused steering frame still updates the panda's last-angle memory | S3 | `disputed` | nothing today |
+| [013](issues/013-down-seen-wraparound.md) | A single stalk down can arm the panda after 71.6 minutes without cruise | S3 | `fix-proposed` | nothing today |
+| [014](issues/014-refused-frame-updates-angle.md) | A refused steering frame still updates the panda's last-angle memory | S3 | `fix-proposed` | nothing today |
 | [015](issues/015-autopark-states.md) | Autopark states 8, 9 and 10 are not treated as Autopark | S3 | `confirmed` | Autopark/Summon (no-go anyway) |
 | [017](issues/017-steer-ratio-15-vs-14.md) | Panda steering limits use a steer ratio of 15; the Model S HW1 uses 14 | S3 | `open` | nothing today |
 | [018](issues/018-tests-thinner-than-they-look.md) | The safety tests cover less of the real default setup than they seem to | S3 | `confirmed` | nothing today |
 | [019](issues/019-canbus-global.md) | Bus numbers live in a process-wide object | S4 | `confirmed` | nothing today |
 | [023](issues/023-branch-ci-failures.md) | CI fails on this branch for reasons that are not driving risks | S4 | `confirmed` | nothing today |
 | [022](issues/022-firmware-matches-tree.md) | The panda firmware is built from this opendbc, with ALLOW_DEBUG | info | `confirmed` | nothing |
+
+## Designs
+
+- [Dead controls: no dead steering, no silent camera block](designs/dead-controls.md) (proposal, Block 5)
 
 ## Scorecard of the three audits (Claude, 2026-12-17)
 

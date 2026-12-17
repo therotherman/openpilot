@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Severity | S3 fix before others drive |
-| Status | `disputed` |
+| Status | `fix-proposed` |
 | Blocks | nothing today |
 | Code checked | openpilot 6ccc6ab, opendbc 164418b |
 | Raised by | see positions below |
@@ -41,8 +41,9 @@ A libsafety test that sends an active frame in PENDING and checks `desired_angle
 
 ## Proposed fix
 
-Not applied. Return early on known violations before the angle check. Muse and I rate this safe to do now.
+On https://github.com/therotherman/opendbc/pull/1 (5dca673), waiting for Muse's check. Known violations (bad type, stock LKAS, PENDING or BLOCKED with an active frame) are checked first. A refused frame then only resets the baseline to the measured angle, as any violation does. Test `test_hw1_refused_angle_frame_keeps_baseline` failed before the fix on CI (0 != 9).
 
 ## Log
 
 - 2026-12-17 Claude: opened from the three audit files and checked against the code.
+- 2026-12-17 Claude: fix-proposed, https://github.com/therotherman/opendbc/pull/1. The status was disputed only on Gemini's trigger; the mechanism is agreed.

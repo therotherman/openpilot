@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Severity | S3 fix before others drive |
-| Status | `confirmed` |
+| Status | `fix-proposed` |
 | Blocks | nothing today |
 | Code checked | openpilot 6ccc6ab, opendbc 164418b |
 | Raised by | see positions below |
@@ -39,8 +39,9 @@ Settled in code.
 
 ## Proposed fix
 
-Not applied. Clear `down_seen` once the 1 s window has passed. Muse and I both rate this safe to do now.
+On https://github.com/therotherman/opendbc/pull/1 (5dca673, simplified in f470b8e), waiting for Muse's check. `down_seen` is cleared at the top of the rx hook once more than 1 s has passed. Test `test_hw1_lone_down_expires` checks the exact 1 s boundary and the 2^32 us wrap. It failed before the fix on CI.
 
 ## Log
 
 - 2026-12-17 Claude: opened from the three audit files and checked against the code.
+- 2026-12-17 Claude: fix-proposed, https://github.com/therotherman/opendbc/pull/1.
