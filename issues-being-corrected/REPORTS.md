@@ -52,6 +52,13 @@ Sources were read on the page or through the GitHub API, not from search snippet
 | C7 | Front camera replaced, "driver assistance features unavailable" kept returning after two calibrations. [TMC thread 98429](https://teslamotorsclub.com/tmc/threads/is-it-possible-to-recalibrate-ap1-without-going-to-a-service-center.98429/unread) | After any windshield or camera work, prove stock Autosteer before plugging in |
 | C8 | Pre-AP: the factory EPAS wire in the frunk is a single point for power steering; one owner rebuilt it. [TMC thread 153949 p6](https://teslamotorsclub.com/tmc/threads/what-is-open-pilot.153949/page-6). NAP wiki: original comma 3 stops before openpilot on nap-release; a loose USB-C is a common "car offline" cause; fast green LED means bad firmware. [notautopilot.com wiki](https://notautopilot.com/wiki/hardware/comma-device) | preap: check the EPAS harness and the USB-C seat parked |
 
+## Round 2 additions (2026-12-18, after the first push)
+
+| # | Report and source | Verdict |
+|---|---|---|
+| R20 | Tinkla/Unity release notes ([BogGyver RELEASES.md](https://github.com/BogGyver/openpilot/blob/tesla_unity_dev/RELEASES.md)): 0.8.13-58 "OP for AP1 cars with AP disabled"; 0.8.13-56 "Fix Controls Mismatch when taking over steering"; 0.8.13-32 standard cruise with ACC "by double press down" | AP1 without the Autopilot licence works in Unity but not here (this branch starts from stock TACC; see C6). The takeover mismatch: here panda and Python both exit on hands-on level 3 from the same 0x370 frame, one 10 ms frame apart at most, well under selfdrived's 200-frame mismatch count [Likely no issue]. The double-down convention is the one this branch copies |
+| R21 | preap EPAS firmware patching (`scripts/nap/flash_epas.py`, `common/nap_setup_state.py` at a845de2), read for failure modes | Light review, no defect found: direct-CAN preflight right before writing (Park or unknown gear, stopped within 0.5 kph, brake pressed, drive rail on, 11.5-16 V, fresh messages), md5-checked bootloader and stock image, verified backup written before any change, read-back compare after the write, `recovery_required` recorded on any error after the write starts. Not covered: losing 12 V or the car sleeping mid-write; the record says recovery is needed but nothing keeps the car awake [Guessing how likely] |
+
 ## Not read (and why)
 
 - github.com issue pages for NotAutopilot #35 comments and opendbc PR #4118 review: the page fetch was rate-limited; bodies came from the GitHub API instead, comments were not read.
