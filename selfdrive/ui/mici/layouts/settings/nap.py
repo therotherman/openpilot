@@ -1,14 +1,14 @@
 """NAP settings panel for the comma 4 / mici UI tree.
 
 Mirrors selfdrive/ui/layouts/settings/nap.py for the BigButton/NavScroller
-vocabulary used on the comma 4. Phase 1 stub: three controls (pedal
-interceptor toggle, radar enabled toggle, flash EPAS button).
-Subsequent phases add the rest.
+vocabulary used on the comma 4: guided setup, the "follow the car in front"
+speed toggle, and the EPAS and camera tools. Every toggle on the comma 3X
+page must have a comma 4 counterpart (common/tests/test_nap_ui_parity.py).
 """
 from openpilot.common.params import Params
 from openpilot.system.ui.lib.application import gui_app
 from openpilot.system.ui.widgets.scroller import NavScroller
-from openpilot.selfdrive.ui.mici.widgets.button import BigButton
+from openpilot.selfdrive.ui.mici.widgets.button import BigButton, BigParamControl
 from openpilot.selfdrive.ui.mici.widgets.dialog import BigConfirmationDialog, BigDialog
 from openpilot.common.extra_cameras import check_extra_cameras
 from openpilot.selfdrive.ui.mici.layouts.settings.nap_script import launch_script
@@ -18,6 +18,7 @@ from openpilot.selfdrive.ui.layouts.settings.nap_content import (
   RESTORE_EPAS_INSTRUCTIONS,
   CALIBRATE_PEDAL_INSTRUCTIONS,
 )
+from openpilot.selfdrive.ui.layouts.settings.common import restart_needed_callback
 from openpilot.selfdrive.ui.layouts.settings.nap_setup import GuidedSetup, SetupAdapter
 from opendbc.car.tesla.preap.nap_params import NAPParamKeys
 
@@ -62,6 +63,18 @@ class NAPLayoutMici(NavScroller):
       "calibrate_pedal": lambda: launch_script("Teach the comma pedal", CALIBRATE_PEDAL_INSTRUCTIONS, "scripts.nap.calibrate_pedal"),
     })))
 
+    # ── Speed ────────────────────────────────────────
+    # Same param as the comma 3X "Follow the car in front" toggle. CarParams
+    # are built when the car is identified, so a change takes effect after
+    # openpilot restarts (OnroadCycleRequested, as the other restart toggles).
+    # Guided setup's own "Follow the car in front?" answer is kept in step.
+    def _on_follow_toggle(state: bool):
+      self._params.put("NAPSetupFollowChoice", "follow" if state else "hold")
+      restart_needed_callback(state)
+
+    self._follow_toggle = BigParamControl("follow car in front", NAPParamKeys.FOLLOW_LEAD_ENABLED,
+                                          toggle_callback=_on_follow_toggle)
+
     # ── Advanced ─────────────────────────────────────
     backup_epas_btn = BigButton("save steering copy", "changes nothing")
     backup_epas_btn.set_click_callback(
@@ -95,8 +108,14 @@ class NAPLayoutMici(NavScroller):
 
     self._scroller.add_widgets([
       guided_btn,
+      self._follow_toggle,
       backup_epas_btn,
       flash_epas_btn,
       restore_epas_btn,
       extra_cameras_btn,
     ])
+
+  def show_event(self):
+    super().show_event()
+    # guided setup can change the same param, so show its current value
+    self._follow_toggle.refresh()
